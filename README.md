@@ -70,13 +70,11 @@ The tutor offers two learner modes. Quick learner uses shorter prompts. Needs mo
 ├── assets/
 │   └── test_data/
 │       ├── ground_truth.json      Ten sample problem definitions
-│       ├── conversations/         Learner conversation fixtures
 │       └── images/                Sample notebook images
 ├── scripts/
 │   ├── evaluate_dataset.py        Image extraction and diagnosis runner
 │   └── test_student_conversations.py  Tutoring-flow fixture runner
 ├── tests/                         Unit and Streamlit interface tests
-├── outputs/                        Generated conversation reports and transcripts
 ├── requirements.txt               Python dependencies
 └── .env.example                   Local Ollama configuration example
 ```
@@ -175,7 +173,6 @@ Testing has been limited to the ten included image samples and the topic types l
 
 ## Known limitations
 
-- The image manifest names `HW01.png` through `HW10.png`, but the included files use `.jpeg` extensions.
 - Handwriting recognition may misread mathematical notation; student review is required.
 - The validators cover selected problem patterns, not every Class 10 question or solution method.
 - Local model speed and feasible model size depend on the computer running Ollama.
