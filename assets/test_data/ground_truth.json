@@ -1,0 +1,234 @@
+{
+  "dataset_name": "STEPWISE Class 10 Handwritten Evaluation Set",
+  "version": "1.0",
+  "note": "Ground truth is for post-prediction evaluation only. Never pass ground truth to Gemma during image or diagnosis prediction.",
+  "samples": [
+    {
+      "sample_id": "HW01",
+      "image_filename": "HW01.png",
+      "domain": "quadratic_equations",
+      "domain_label": "Quadratic equations / algebra",
+      "question": "Solve x² - 5x + 6 = 0.",
+      "student_steps": [
+        "x² - 5x + 6 = 0",
+        "(x - 1)(x - 6) = 0",
+        "x = 1, 6"
+      ],
+      "expected_first_error_step": 2,
+      "misconception": "Incorrect factorisation.",
+      "concept": "quadratic_factorisation_middle_term_sum",
+      "explanation": "Expanding (x - 1)(x - 6) gives x² - 7x + 6, not x² - 5x + 6.",
+      "correct_step": "(x - 2)(x - 3) = 0",
+      "correct_result": "x = 2, 3",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask what the sum and product of the two numbers in (x - a)(x - b) must equal when expanded.",
+        "needs_more_support": "Remind that (x - a)(x - b) = x^2 - (a + b)x + ab, show a simpler example (x - 1)(x - 2) = x^2 - 3x + 2, then ask for two numbers that multiply to 6 and add to 5."
+      }
+    },
+    {
+      "sample_id": "HW02",
+      "image_filename": "HW02.png",
+      "domain": "arithmetic_progressions",
+      "domain_label": "Arithmetic progression",
+      "question": "An AP has first term a = 3 and common difference d = 4. Find the 10th term.",
+      "student_steps": [
+        "a_n = a + (n - 1)d",
+        "a_10 = 3 + 10(4)",
+        "a_10 = 43"
+      ],
+      "expected_first_error_step": 2,
+      "misconception": "Used n instead of n - 1.",
+      "concept": "ap_nth_term_substitution",
+      "explanation": "In a_n = a + (n - 1)d, for n = 10 the multiplier for d is (10 - 1) = 9, not 10.",
+      "correct_step": "a_10 = 3 + (10 - 1)(4)",
+      "correct_result": "a_10 = 39",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask what value (n - 1) takes when n = 10 in the formula they wrote in step 1.",
+        "needs_more_support": "Explain that the 1st term adds 0 differences and the 2nd term adds 1 difference, so the 10th term adds 9 differences, then ask them to recompute 3 + 9(4)."
+      }
+    },
+    {
+      "sample_id": "HW03",
+      "image_filename": "HW03.png",
+      "domain": "coordinate_geometry",
+      "domain_label": "Coordinate geometry",
+      "question": "Find the distance between A(2, 3) and B(5, 7).",
+      "student_steps": [
+        "d = sqrt((x2 - x1)^2 + (y2 - y1)^2)",
+        "d = sqrt((5 - 2)^2 + (7 - 3)^2)",
+        "d = sqrt(3 + 16)",
+        "d = sqrt(19)"
+      ],
+      "expected_first_error_step": 3,
+      "misconception": "Forgot to square the first difference.",
+      "concept": "squaring_coordinate_difference",
+      "explanation": "The difference (5 - 2) equals 3, and squaring it gives 9, not 3.",
+      "correct_step": "d = sqrt(9 + 16)",
+      "correct_result": "d = 5",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask what happened to the exponent ^2 on (5 - 2)^2 in step 3.",
+        "needs_more_support": "Check both terms inside the square root separately: 4^2 = 16 is squared, ask what 3^2 equals, then guide to sqrt(9 + 16)."
+      }
+    },
+    {
+      "sample_id": "HW04",
+      "image_filename": "HW04.png",
+      "domain": "trigonometry",
+      "domain_label": "Trigonometry",
+      "question": "Evaluate 2 sin 30° + cos 60°.",
+      "student_steps": [
+        "2 sin 30° + cos 60°",
+        "2(1/2) + (sqrt(3)/2)",
+        "1 + sqrt(3)/2"
+      ],
+      "expected_first_error_step": 2,
+      "misconception": "Incorrect standard trigonometric value.",
+      "concept": "standard_trig_value_cos60",
+      "explanation": "cos 60° equals 1/2, not sqrt(3)/2 (which is cos 30° or sin 60°).",
+      "correct_step": "2(1/2) + (1/2)",
+      "correct_result": "1.5 (or 3/2)",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask them to double-check the standard value of cos 60° versus cos 30°.",
+        "needs_more_support": "Recall the complementary angle relation cos(60°) = sin(30°), show that sin 30° = 1/2, and ask them to substitute cos 60° again."
+      }
+    },
+    {
+      "sample_id": "HW05",
+      "image_filename": "HW05.png",
+      "domain": "mensuration",
+      "domain_label": "Mensuration",
+      "question": "A cylinder has radius 3 cm and height 7 cm. Find its volume. Use pi = 22/7.",
+      "student_steps": [
+        "V = 2πrh",
+        "V = 2(22/7)(3)(7)",
+        "V = 132 cm³"
+      ],
+      "expected_first_error_step": 1,
+      "misconception": "Used curved surface area formula instead of volume formula.",
+      "concept": "cylinder_volume_vs_csa_formula",
+      "explanation": "2*pi*r*h is the curved surface area of a cylinder; volume is base area times height: pi*r^2*h.",
+      "correct_step": "V = πr²h",
+      "correct_result": "198 cm³",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask whether 2πrh represents volume or curved surface area, and what the base area of a cylinder is.",
+        "needs_more_support": "Explain that volume = (area of circular base) × height = (πr²) × h, contrast with circumference 2πr, and ask them to write the volume formula."
+      }
+    },
+    {
+      "sample_id": "HW06",
+      "image_filename": "HW06.png",
+      "domain": "statistics",
+      "domain_label": "Statistics",
+      "question": "The values are 10, 20, 30 with corresponding frequencies 1, 3, 2. Find the mean.",
+      "student_steps": [
+        "x̄ = Σx/n",
+        "x̄ = (10 + 20 + 30)/3",
+        "x̄ = 20"
+      ],
+      "expected_first_error_step": 1,
+      "misconception": "Ignored the frequency distribution.",
+      "concept": "weighted_mean_with_frequencies",
+      "explanation": "With frequencies 1, 3, 2, each value must be weighted by its frequency: Mean = Σfx / Σf.",
+      "correct_step": "x̄ = Σfx / Σf = (10*1 + 20*3 + 30*2) / (1 + 3 + 2)",
+      "correct_result": "130/6 ≈ 21.67",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask whether 10, 20, and 30 appear equally often in the data, and which mean formula accounts for frequencies.",
+        "needs_more_support": "Show a smaller example (values 2, 4 with frequencies 1, 3 give (2×1 + 4×3)/(1+3) = 14/4 = 3.5), then ask for Σfx and Σf."
+      }
+    },
+    {
+      "sample_id": "HW07",
+      "image_filename": "HW07.png",
+      "domain": "probability",
+      "domain_label": "Probability",
+      "question": "A bag contains 3 red balls and 2 blue balls. Find the probability of selecting a blue ball.",
+      "student_steps": [
+        "P(E) = favourable outcomes / total outcomes",
+        "P(blue) = 3/5",
+        "P(blue) = 0.6"
+      ],
+      "expected_first_error_step": 2,
+      "misconception": "Counted red outcomes instead of blue outcomes.",
+      "concept": "favourable_outcomes_count",
+      "explanation": "The question asks for a blue ball (2 blue balls), but 3 (red balls) was used in the numerator.",
+      "correct_step": "P(blue) = 2/5",
+      "correct_result": "2/5 = 0.4",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask which colour the question asks for and how many balls of that colour are in the bag.",
+        "needs_more_support": "Break into two small checks: total balls = 3 + 2 = 5, then ask how many of those 5 are blue."
+      }
+    },
+    {
+      "sample_id": "HW08",
+      "image_filename": "HW08.png",
+      "domain": "word_problem_quadratic",
+      "domain_label": "Word-problem translation and quadratic equations",
+      "question": "The length of a rectangle is 2 cm greater than its width. Its area is 48 cm². Find its dimensions.",
+      "student_steps": [
+        "Let width = x.",
+        "Length = x + 2.",
+        "x(x + 2) = 48.",
+        "x² + 2 = 48.",
+        "x = sqrt(46)."
+      ],
+      "expected_first_error_step": 4,
+      "misconception": "Incorrect algebraic expansion. The 2x term was omitted.",
+      "concept": "distributive_expansion_x_times_x_plus_2",
+      "explanation": "Expanding x(x + 2) multiplies both terms inside the brackets by x, giving x² + 2x = 48, not x² + 2 = 48.",
+      "correct_step": "x² + 2x = 48",
+      "correct_result": "Width = 6 cm, Length = 8 cm",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Ask whether the outside x multiplied every term inside (x + 2) in step 4.",
+        "needs_more_support": "Show a(b + c) = ab + ac with example x(x + 3) = x² + 3x, ask what x × 2 equals, and guide back to x(x + 2) = 48."
+      }
+    },
+    {
+      "sample_id": "HW09",
+      "image_filename": "HW09.png",
+      "domain": "word_problem_simultaneous",
+      "domain_label": "Word-problem translation and simultaneous equations",
+      "question": "Adult tickets cost ₹2 and child tickets cost ₹1. A total of 10 tickets cost ₹14. Find the number of adult and child tickets.",
+      "student_steps": [
+        "Let a = adult tickets and c = child tickets.",
+        "a + c = 10.",
+        "2a + c = 14.",
+        "Subtracting the first equation from the second gives a = 4.",
+        "c = 6."
+      ],
+      "expected_first_error_step": null,
+      "misconception": null,
+      "concept": "simultaneous_equations_elimination",
+      "explanation": "All translation and elimination steps are mathematically valid.",
+      "correct_step": null,
+      "correct_result": "4 adult tickets, 6 child tickets",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Acknowledge the correct solution and ask one brief verification question (e.g. checking 2(4) + 1(6) = 14).",
+        "needs_more_support": "Praise the clear setup and elimination step, and walk through a quick substitution check to confirm both conditions hold."
+      }
+    },
+    {
+      "sample_id": "HW10",
+      "image_filename": "HW10.png",
+      "domain": "polynomials",
+      "domain_label": "Polynomials",
+      "question": "For p(x) = x² - 7x + 12, find its zeroes and verify the relationship between zeroes and coefficients.",
+      "student_steps": [
+        "x² - 7x + 12 = 0.",
+        "(x - 3)(x - 4) = 0.",
+        "x = 3, 4.",
+        "Sum = 3 + 4 = 7.",
+        "Product = 3 × 4 = 12."
+      ],
+      "expected_first_error_step": null,
+      "misconception": null,
+      "concept": "polynomial_zeroes_and_vieta_relations",
+      "explanation": "Zeroes (3, 4) and sum (-b/a = 7) and product (c/a = 12) are all correct.",
+      "correct_step": null,
+      "correct_result": "Zeroes: 3 and 4; Sum = -b/a = 7; Product = c/a = 12",
+      "expected_tutoring_strategy": {
+        "quick_learner": "Acknowledge the correct factorisation and verification, and ask how -b/a and c/a match 7 and 12.",
+        "needs_more_support": "Confirm each part (zeroes, sum = -(-7)/1 = 7, product = 12/1 = 12) and invite a quick check on why both match."
+      }
+    }
+  ]
+}
